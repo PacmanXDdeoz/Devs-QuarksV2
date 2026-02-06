@@ -1,0 +1,273 @@
+/* VARIABLES Y RESET */
+:root {
+    --bg-dark: #050511; /* Fondo muy oscuro casi negro */
+    --primary-blue: #1A3C6B; /* Azul de botones */
+    --card-bg: #000000; /* Fondo negro de tarjetas */
+    --accent-text: #3B82F6; /* Azul brillante para texto destacado */
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    overflow-x: hidden; /* Evita scroll horizontal en toda la pagina */
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* NAVBAR */
+.navbar {
+    background-color: #163a5f; /* Azul del header */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+    flex-direction: row;
+}
+
+.logo2 img {
+    height: 35px;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-nav {
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.btn-nav:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.btn-register {
+    background-color: #55879e;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at center, #0f1c3f 0%, #050511 70%);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #4facfe; /* Azul neón */
+    font-weight: 900;
+}
+
+.hero p {
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    color: var(--text-gray);
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 10px;
+}
+
+/* SECCIONES GENERALES */
+.container {
+    padding: 40px 5%;
+}
+
+.section-title {
+    color: #4facfe;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+/* ESTILOS DE TARJETA (Cards) */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #333;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-text);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: var(--text-gray);
+}
+
+/* LINK ACTION */
+.link-action {
+    color: var(--accent-text);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* GRID DE PROYECTOS */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- LOGICA DEL SCROLLBAR HORIZONTAL (Para Equipo y Servicios) --- */
+.scroll-wrapper {
+    display: flex;
+    overflow-x: auto; /* Habilita el scroll horizontal */
+    gap: 20px;
+    padding-bottom: 20px; /* Espacio para la barra de scroll */
+    scroll-snap-type: x mandatory; /* Efecto magnético */
+}
+
+/* Personalización de la barra de scroll */
+.scroll-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+.scroll-wrapper::-webkit-scrollbar-track {
+    background: #0f1c3f;
+    border-radius: 4px;
+}
+.scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #4facfe;
+    border-radius: 4px;
+}
+
+/* Asegurar que las tarjetas dentro del scroll no se encojan */
+.scroll-wrapper .card {
+    flex: 0 0 auto; /* No encoger, no crecer */
+    width: 300px;   /* Ancho fijo para las tarjetas deslizables */
+    scroll-snap-align: start;
+}
+
+/* ESTILOS ESPECIFICOS TEXTOS */
+.socials, .contact-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-text);
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #122b46;
+    padding: 50px 5% 20px 5%;
+    margin-top: 50px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.highlight-small {
+    color: #4facfe;
+}
+
+.footer-links {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+.footer-socials a {
+    margin-left: 20px;
+}
+
+/* RESPONSIVE DESIGN (MÓVIL) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .footer-links {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
